@@ -619,6 +619,50 @@
   background: #2a2412;
   color: #ffcc00;
 }
+/* ✨ 特殊アニメーション */
+.special-anim-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 15px;
+}
+.special-anim-item {
+  background: #181818;
+  border: 2px solid #333;
+  border-radius: 8px;
+  padding: 14px 18px;
+}
+.special-anim-title {
+  margin: 0 0 10px 0;
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 1px 1px 2px #000;
+}
+.special-anim-body {
+  display: flex;
+  gap: 15px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.special-anim-media {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 6px;
+  border: 1px solid #333;
+  object-fit: cover;
+}
+.special-anim-desc {
+  flex: 1;
+  min-width: 200px;
+  margin: 0;
+  align-self: center;
+  color: #ddd;
+  line-height: 1.6;
+}
 
     @media (max-width: 600px) {
       .showcase-container {
@@ -735,8 +779,18 @@
       <p id="immunity-desc" style="flex: 1; min-width: 200px; margin: 0; color: #ddd; line-height: 1.6;"></p>
     </div>
   </div>
+      <!-- ✨ 特殊アニメーション -->
+    <div class="detail-section" id="special-anim-section" style="display: none;">
+      <h2 class="translatable" data-en="Special Animation" data-ja="特殊アニメーション">Special Animation</h2>
+      <div id="special-anim-list" class="special-anim-list"></div>
+    </div>
+        <!-- 🌀 状態異常 -->
+    <div class="detail-section" id="status-effect-section" style="display: none;">
+      <h2 class="translatable" data-en="Status Effects" data-ja="状態異常">Status Effects</h2>
+      <div id="status-effect-list" class="special-anim-list"></div>
+    </div>
 
-   <!-- 🔮 覚醒 (Awakening) ← ここに置く -->
+   <!-- 🔮 覚醒 (Awakening)  -->
     <div class="detail-section" id="awakening-section" style="display: none;">
       <h2 class="translatable" data-en="Awakening" data-ja="覚醒">Awakening</h2>
       <p id="awakening-desc"></p>
@@ -995,7 +1049,7 @@
           awakenColor: "#00d4ff"
         },
         immunity: {  
-          video: "images/videos/Blade_immunity.mp4",
+          video: "images/videos/Ice_Immunity.mp4",
           desc: {
             en: "Grants immunity to normal physical attacks (Fighting Style, Sword, Gun) without Aura. Fruit attacks always deal damage regardless of level. Against regular NPCs, immunity requires your level to be higher than theirs (roughly 2%+ level difference). Bosses and attacks with Aura bypass this immunity.",
             ja: "武装色のついていない通常の物理攻撃（格闘・剣・銃）の攻撃を無効化します。フルーツ攻撃はレベルに関係なく常にダメージを与えます。 通常のNPCに対して無効化を発動するには、相手より高いレベル（およそ2%以上のレベル差）が必要です。ボスやオーラ付きの攻撃はこの無効化を貫通します。"
@@ -1009,13 +1063,74 @@
           // 画像の並び順（Z → F → X → C → V）で表示されます
             costs: { z: 500, f: 2000, x: 3000, c: 4000, v: 5000 }
         },
-        description: {
-          en: "Details coming soon.",
-          ja: "詳細は近日公開予定です。"
+        specialAnimations: {
+          waterWalk: {
+            video: "images/videos/Ice_WaterWalk.mp4",
+            desc: { en: "Automatically creates a small ice platform beneath the user's feet upon touching water. Consumes 4 energy per platform created. The [ F ] move can still be used. Other players can also stand on the ice platforms created.", ja: "海に触れるたびに足元に小さな氷の板を自動的に作り出します。一つ作るたびに4エネルギーを消費します。F技を使うこともできます。作り出した小さな氷の板には他のプレイヤーも乗ることができます。" }
+          },
         },
-        history: {
-          en: "Details coming soon.",
-          ja: "詳細は近日公開予定です。"
+          statusEffects: [
+          {
+            title: { en: "Freeze", ja: "凍結状態" },
+            video: "images/videos/Ice_Freeze.mp4",
+            desc: { en: "Freezes the target, preventing them from jumping, using Flash Step, or using other moves such as Sword or Blox Fruit abilities. However, Instinct can still be activated, and the target can act again once the ice melts.", ja: "相手を凍らせます。凍った相手はジャンプやフラッシュステップ、剣やフルーツなどその他の技が使えなくなります。見聞色はつけることができます。氷が溶けると行動できるようになります。" }
+          },
+        ],
+        description: {
+          en: "Allows the user to create and manipulate ice. It can also freeze the ground, creating an icy surface that stuns enemies.",
+          ja: "アイスを使うと氷を作り出して操ることができます。地面を凍らせ敵をスタンさせる氷の表面を作り出すことも可能です。"
+        },
+                history: {
+          en: `
+<p><a href='#' class='wiki-link'>[Update 1]</a><br>Ice was added.</p>
+
+<p><a href='#' class='wiki-link'>[Update 6]</a><br>[ Z ] move Ice Spears was reworked.<br>[ C ] move Ice Bird was remade.</p>
+
+<p><a href='#' class='wiki-link'>[Update 11]</a><br>Added awakening for Ice.</p>
+
+<p><a href='#' class='wiki-link'>[Update 17.2]</a></p>
+<ul style='margin-top: 8px; padding-left: 0; list-style: none;'>
+  <li style='margin-bottom: 4px;'><div style='display: inline-flex; align-items: center; gap: 4px;'><img src='images/grade/upgrade.webp' style='width: 16px; height: 16px; object-fit: contain;'>[ C ] move Frozen Dragon's travel speed and Freeze status were improved.</div></li>
+  <li style='margin-bottom: 4px;'><div style='display: inline-flex; align-items: center; gap: 4px;'><img src='images/grade/upgrade.webp' style='width: 16px; height: 16px; object-fit: contain;'>[ V ] move Absolute Zero's Freeze duration was extended.</div></li>
+  <li style='margin-bottom: 4px;'><div style='display: inline-flex; align-items: center; gap: 4px;'><img src='images/grade/Neutral.webp' style='width: 16px; height: 16px; object-fit: contain;'>The ability to use the [ V ] move Absolute Zero in mid-air was removed.</div></li>
+</ul>
+
+<p><a href='#' class='wiki-link'>[Update 17.3]</a><br>Revamped the visuals of Ice's skills.<br>Ice's M1 ice sword was changed to an ice spear.</p>
+
+<p><a href='#' class='wiki-link'>[Update 20]</a><br>Ice fruit model changed.</p>
+
+<p><a href='#' class='wiki-link'>[Update 29.6]</a></p>
+<ul style='margin-top: 8px; padding-left: 0; list-style: none;'>
+  <li style='margin-bottom: 4px;'><div style='display: inline-flex; align-items: center; gap: 4px;'><img src='images/grade/upgrade.webp' style='width: 16px; height: 16px; object-fit: contain;'>[ X ] move Glacial Surge hitbox increased by 25%.</div></li>
+  <li style='margin-bottom: 4px;'><div style='display: inline-flex; align-items: center; gap: 4px;'><img src='images/grade/upgrade.webp' style='width: 16px; height: 16px; object-fit: contain;'>[ C ] move Frozen Dragon travel speed increased by 60%.</div></li>
+  <li style='margin-bottom: 4px;'><div style='display: inline-flex; align-items: center; gap: 4px;'><img src='images/grade/Neutral.webp' style='width: 16px; height: 16px; object-fit: contain;'>[ V ] move Absolute Zero can now be used in mid-air.</div></li>
+</ul>
+`,
+          ja: `
+<p><a href='#' class='wiki-link'>[アップデート1]</a><br>アイスが追加されました。</p>
+
+<p><a href='#' class='wiki-link'>[アップデート6]</a><br>[ Z ]技のアイススピアがリワークされました。<br>[ C ]技のアイスバードはリメイクされました。</p>
+
+<p><a href='#' class='wiki-link'>[アップデート11]</a><br>アイスに覚醒が追加されました。</p>
+
+<p><a href='#' class='wiki-link'>[アップデート17.2]</a></p>
+<ul style='margin-top: 8px; padding-left: 0; list-style: none;'>
+  <li style='margin-bottom: 4px;'><div style='display: inline-flex; align-items: center; gap: 4px;'><img src='images/grade/upgrade.webp' style='width: 16px; height: 16px; object-fit: contain;'>[ C ]技のフローズンドラゴンの移動速度と氷結状態が強化されました。</div></li>
+  <li style='margin-bottom: 4px;'><div style='display: inline-flex; align-items: center; gap: 4px;'><img src='images/grade/upgrade.webp' style='width: 16px; height: 16px; object-fit: contain;'>[ V ]技のアブソリュートゼロの凍結状態の時間が延長されました。</div></li>
+  <li style='margin-bottom: 4px;'><div style='display: inline-flex; align-items: center; gap: 4px;'><img src='images/grade/Neutral.webp' style='width: 16px; height: 16px; object-fit: contain;'>空中で[ V ]技のアブソリュートゼロを使う能力は削除されました。</div></li>
+</ul>
+
+<p><a href='#' class='wiki-link'>[アップデート17.3]</a><br>アイスのスキルのビジュアルが新しくなりました。<br>アイスのM1の氷の剣は氷の槍に変更されました。</p>
+
+<p><a href='#' class='wiki-link'>[アップデート20]</a><br>アイスのフルーツモデルが変更されました。</p>
+
+<p><a href='#' class='wiki-link'>[アップデート29.6]</a></p>
+<ul style='margin-top: 8px; padding-left: 0; list-style: none;'>
+  <li style='margin-bottom: 4px;'><div style='display: inline-flex; align-items: center; gap: 4px;'><img src='images/grade/upgrade.webp' style='width: 16px; height: 16px; object-fit: contain;'>[ X ]技のグレイシャルサージのヒットボックスが25%増加しました。</div></li>
+  <li style='margin-bottom: 4px;'><div style='display: inline-flex; align-items: center; gap: 4px;'><img src='images/grade/upgrade.webp' style='width: 16px; height: 16px; object-fit: contain;'>[ C ]技のフローズンドラゴンの移動速度が60%増加しました。</div></li>
+  <li style='margin-bottom: 4px;'><div style='display: inline-flex; align-items: center; gap: 4px;'><img src='images/grade/Neutral.webp' style='width: 16px; height: 16px; object-fit: contain;'>[ V ]技のアブソリュートゼロが空中で使用できるようになりました。</div></li>
+</ul>
+`
         },
         notes: {
           en: "Details coming soon.",
@@ -1196,10 +1311,10 @@
           cooldown: { en: "- seconds", ja: "-秒" },
           energy: 0,
           instinctBreak: false,
-          instinctText: { en: "Cannot break Instinct.", ja: "詳細は近日公開予定です。" },
+          instinctText: { en: "Cannot break Instinct.", ja: "見聞色は破壊できません。" },
           showcaseVideo: "images/videos/Ice_M1.mp4",
           hasSkin: false,
-          showcaseText: { en: "Details coming soon.", ja: "詳細は近日公開予定です。" }
+          showcaseText: { en: "Attacks enemies with an ice spear. Scales with the Fruit stat and deals Fruit damage. Since it does not count as a sword, it can hit <a href='detail.html?name=Blade&type=fruit' class='wiki-link'>Blade</a> Fruit and Elemental Fruit users.", ja: "氷の槍で敵を攻撃します。ステータスはフルーツを参照し、フルーツとしてダメージを与えます。剣の判定ではないため<a href='detail.html?name=Blade&type=fruit' class='wiki-link'>ブレード</a>フルーツユーザーや、エレメンタルフルーツユーザーに攻撃可能です。" }
         },
         z: {
           title: { en: "Ice Spears", ja: "アイススピア" },
@@ -1207,12 +1322,12 @@
           cooldown: { en: "9 seconds", ja: "9秒" },
           energy: 15,
           instinctBreak: false,
-          instinctText: { en: "Details coming soon.", ja: "詳細は近日公開予定です。" },
+          instinctText: { en: "The explosion upon hitting the ground breaks Instinct.", ja: "地面に当たった時の破裂で見聞色を破壊します。" },
           hasSkin: false,
           showcases: [
             {
               video: "images/videos/Ice_Z.mp4",
-              text: { en: "Details coming soon.", ja: "詳細は近日公開予定です。" }
+              text: { en: "Launches ice shards. Upon touching the ground, they burst and break Instinct.", ja: "氷の破片を飛ばします。地面に触れた時に破裂して見聞色を破壊します。" }
             },
             {
               label: { en: "Maximum travel distance", ja: "最大移動距離" },
@@ -1226,10 +1341,10 @@
           cooldown: { en: "14 seconds", ja: "14秒" },
           energy: 25,
           instinctBreak: true,
-          instinctText: { en: "Details coming soon.", ja: "詳細は近日公開予定です。" },
+          instinctText: { en: "Cannot break Instinct.", ja: "見聞色は破壊できません。" },
           showcaseVideo: "images/videos/Ice_X.mp4",
           hasSkin: false,
-          showcaseText: { en: "Details coming soon.", ja: "詳細は近日公開予定です。" }
+          showcaseText: { en: "Stomps the ground to summon ice spikes, dealing damage, knocking back enemies, and inflicting Freeze on hit targets for 0.5 seconds.", ja: "地面を踏みつけて氷のトゲを出現させてダメージを与えて敵を吹き飛ばします。当たった敵に0.5秒間凍結状態を付与します。" }
         },
         c: {
           title: { en: "Ice Bird", ja: "アイスバード" },
@@ -1237,10 +1352,10 @@
           cooldown: { en: "15 seconds", ja: "15秒" },
           energy: 35,
           instinctBreak: true,
-          instinctText: { en: "Details coming soon.", ja: "詳細は近日公開予定です。" },
+          instinctText: { en: "Can be dodged at the outer edge.", ja: "端の部分では回避できます。" },
           showcaseVideo: "images/videos/Ice_C.mp4",
           hasSkin: false,
-          showcaseText: { en: "Details coming soon.", ja: "詳細は近日公開予定です。" }
+          showcaseText: { en: "Creates a bird made of ice and launches it forward, inflicting Freeze on hit targets for 1.5 seconds.", ja: "氷でできた鳥を作ってそれを飛ばします。当たった敵に1.5秒間凍結状態を付与します。" }
         },
         v: {
           title: { en: "Glacial Epoch", ja: "グレイシャルエポック" },
@@ -1248,10 +1363,10 @@
           cooldown: { en: "26 seconds", ja: "26秒" },
           energy: 50,
           instinctBreak: true,
-          instinctText: { en: "Details coming soon.", ja: "詳細は近日公開予定です。" },
+          instinctText: { en: "Breaks Instinct.", ja: "必ず見聞色を破壊します。" },
           showcaseVideo: "images/videos/Ice_V.mp4",
           hasSkin: false,
-          showcaseText: { en: "Details coming soon.", ja: "詳細は近日公開予定です。" }
+          showcaseText: { en: "Turns the ground into ice, damaging enemies and inflicting Freeze on them for 2 seconds. While frozen, both the enemy and the user are unable to attack, dash, or jump. The user is affected even if the attack misses.", ja: "地面を氷に変えて敵にダメージを与え、2秒間凍結状態を付与します。凍結状態の間、敵と使用者の両方が攻撃、ダッシュ、ジャンプを使うことができなくなります。使用者は敵に攻撃が当たらなかった場合でも使うことができません。" }
         },
       },
       //サンド
@@ -1469,15 +1584,15 @@
       },
       //アイス
       "Ice": {
-        m1: {
+         m1: {
           title: { en: "Normal Attack", ja: "通常攻撃" },
           cooldown: { en: "- seconds", ja: "-秒" },
           energy: 0,
           instinctBreak: false,
-          instinctText: { en: "Cannot break Instinct.", ja: "詳細は近日公開予定です。" },
+          instinctText: { en: "Cannot break Instinct.", ja: "見聞色は破壊できません。" },
           showcaseVideo: "images/videos/Ice_M1.mp4",
           hasSkin: false,
-          showcaseText: { en: "Details coming soon.", ja: "詳細は近日公開予定です。" }
+          showcaseText: { en: "Attacks enemies with an ice spear. Scales with the Fruit stat and deals Fruit damage. Since it does not count as a sword, it can hit <a href='detail.html?name=Blade&type=fruit' class='wiki-link'>Blade</a> Fruit and Elemental Fruit users.", ja: "氷の槍で敵を攻撃します。ステータスはフルーツを参照し、フルーツとしてダメージを与えます。剣の判定ではないため<a href='detail.html?name=Blade&type=fruit' class='wiki-link'>ブレード</a>フルーツユーザーや、エレメンタルフルーツユーザーに攻撃可能です。" }
         },
         z: {
           title: { en: "Cold Storm", ja: "コールドストーム" },
@@ -1485,21 +1600,21 @@
           cooldown: { en: "9 seconds", ja: "9秒" },
           energy: 15,
           instinctBreak: true,
-          instinctText: { en: "Details coming soon.", ja: "詳細は近日公開予定です。" },
+          instinctText: { en: "Only the initial hit breaks Instinct if landed at close range. Everything else can be dodged.", ja: "最初の攻撃が敵のすぐ近くで当てれば見聞色を破壊できます。それ以外は全て回避できます。" },
           showcaseVideo: "images/videos/Ice_AwakenZ.mp4",
           hasSkin: false,
-          showcaseText: { en: "Details coming soon.", ja: "詳細は近日公開予定です。" }
+          showcaseText: { en: "Summons three ice hurricanes that slowly move forward. Upon hitting an enemy, they deal continuous damage while keeping the target stunned for the duration. The two smaller hurricanes on the sides also have a small hitbox and apply the same effect as the center one.", ja: "氷のハリケーンを３つ出現させてゆっくりと前に進みます。敵に当たると徐々にダメージを与えます。その間、敵はスタンさせ続けます。左右の小さなハリケーンにも少しの当たり判定があり、中央と同じ効果を出せます。" }
         },
-        x: {
+                x: {
           title: { en: "Glacial Surge", ja: "グレイシャルサージ" },
           mastery: 14,
           cooldown: { en: "14 seconds", ja: "14秒" },
           energy: 25,
-          instinctBreak: true,
-          instinctText: { en: "Details coming soon.", ja: "詳細は近日公開予定です。" },
+          instinctBreak: false,
+          instinctText: { en: "Can be dodged at the outer edge.", ja: "端の部分では回避できます。" },
           showcaseVideo: "images/videos/Ice_AwakenX.mp4",
           hasSkin: false,
-          showcaseText: { en: "Details coming soon.", ja: "詳細は近日公開予定です。" }
+          showcaseText: { en: "Stomps the ground to summon giant ice spikes, dealing damage, knocking back enemies, and inflicting Freeze on hit targets for 0.5 seconds.", ja: "地面を踏みつけて巨大な氷のトゲを出現させてダメージを与えて敵を吹き飛ばします。当たった敵に0.5秒間凍結状態を付与します。" }
         },
         c: {
           title: { en: "Frozen Dragon", ja: "フローズンドラゴン" },
@@ -1507,15 +1622,16 @@
           cooldown: { en: "15 seconds", ja: "15秒" },
           energy: 35,
           instinctBreak: true,
-          instinctText: { en: "Details coming soon.", ja: "詳細は近日公開予定です。" },
+          instinctText: { en: "Can be dodged at the outer edge.", ja: "端の部分では回避できます。" },
           hasSkin: false,
           showcases: [
             {
               video: "images/videos/Ice_AwakenC.mp4",
-              text: { en: "Details coming soon.", ja: "詳細は近日公開予定です。" }
+              text: { en: "Summons and launches an ice pillar that freezes the ground upon impact, inflicting Freeze on hit targets for 1.5 to 3 seconds.", ja: "氷の柱のようなものを出現させて飛ばし、落下した地面を凍らせます。当たった敵に1.5秒から3秒間凍結状態を付与します。" }
             },
             {
               label: { en: "Maximum travel distance", ja: "最大移動距離" },
+              text: { en: "The longer the pillar travels, the longer the Freeze lasts, reaching 3 seconds at maximum distance.", ja: "氷の柱が長く飛ぶほど凍結状態の時間は長くなり、最大距離では3秒間になります。" },
               video: "images/videos/Ice_AwakenreleaseC.mp4",
             }
           ]
@@ -1526,10 +1642,18 @@
           cooldown: { en: "26 seconds", ja: "26秒" },
           energy: 50,
           instinctBreak: true,
-          instinctText: { en: "Details coming soon.", ja: "詳細は近日公開予定です。" },
-          showcaseVideo: "images/videos/Ice_AwakenV.mp4",
+          instinctText: { en: "Breaks Instinct.", ja: "必ず見聞色を破壊します。" },
           hasSkin: false,
-          showcaseText: { en: "Details coming soon.", ja: "詳細は近日公開予定です。" }
+          showcases: [
+            {
+              video: "images/videos/Ice_AwakenV.mp4",
+              text: { en: "Instantly turns the ground into ice, damaging enemies and inflicting Freeze on them for 2 seconds. While frozen, both the enemy and the user are unable to attack, dash, or jump. The user is affected even if the attack misses.", ja: "地面を瞬時に氷に変えて敵にダメージを与え、2秒間凍結状態を付与します。凍結状態の間、敵と使用者の両方が攻撃、ダッシュ、ジャンプを使うことができなくなります。使用者は敵に攻撃が当たらなかった場合でも使うことができません。" },
+            },
+            {
+              video: "images/videos/Ice_FryV.mp4",
+              text: { en: "This move can also be used in midair.", ja: "この技は空中でも使うことができます。" }
+            }
+          ]
         },
         f: {
           title: { en: "Ice Skating", ja: "アイススケート" },
@@ -1537,10 +1661,10 @@
           cooldown: { en: "7 seconds", ja: "7秒" },
           energy: 30,
           instinctBreak: true,
-          instinctText: { en: "Details coming soon.", ja: "詳細は近日公開予定です。" },
+          instinctText: { en: "No offensive capability.", ja: "攻撃能力はありません。" },
           showcaseVideo: "images/videos/Ice_AwakenF.mp4",
           hasSkin: false,
-          showcaseText: { en: "Details coming soon.", ja: "詳細は近日公開予定です。" }
+          showcaseText: { en: "Turns the ground into ice to skate across it. Can also be used to skate on water. While the move is active, the user can jump and move freely. Although the user can only jump once and cannot slow down, they can still climb over small ledges.", ja: "地面を氷に変えて滑りながら移動します。水上も滑ることができます。技の使用中はジャンプをできたり自由に動けたりします。ジャンプは一回しかできなかったりスピードを緩めたりはできませんが、少しの段差なら登ることができます。" }
         }
       },
       //サンド
@@ -1723,40 +1847,36 @@
         pros: {
           general: {
             en: [
-              "Details coming soon.",
-              "Low mastery requirements.",
-              "All moves can break Instinct."
+              "All moves except M1 are AoE.",
+              "Can walk on water."
             ],
             ja: [
-              "詳細は近日公開予定です。",
-              "必要マスタリーが低い",
-              "すべての技が見聞色を破壊する"
+              "M1以外の技は全て範囲攻撃",
+              "水上を歩ける"
             ]
           },
-          z: { en: ["Details coming soon."], ja: ["詳細は近日公開予定です。"] },
-          x: { en: ["Details coming soon."], ja: ["詳細は近日公開予定です。"] },
-          c: { en: ["Details coming soon."], ja: ["詳細は近日公開予定です。"] },
-          v: { en: ["Details coming soon."], ja: ["詳細は近日公開予定です。"] },
-          f: { en: ["Details coming soon."], ja: ["詳細は近日公開予定です。"] }
+          m1: { en: ["Scales with the Fruit stat and deals Fruit damage, eliminating the need to put stats into Sword."], ja: ["ステータスはフルーツを参照し、フルーツとしてダメージを与えるのでステータスを剣に振る必要がない"] },
+          z: { en: ["Long range.","Little bit stun. "], ja: ["射程が長い","少しのスタン"] },
+          x: { en: ["Has no notable advantages."], ja: ["特に長所がありません"] },
+          c: { en: ["Freezes enemies."], ja: ["敵を凍らせる"] },
+          v: { en: ["Freezes enemies."], ja: ["敵を凍らせる"] },
         },
         cons: {
           general: {
             en: [
-              "Details coming soon.",
-              "Details coming soon.",
-              "Details coming soon."
+              "Weak against airborne enemies.",
+              "Allows the user to walk on water, but will sink if pushed down.",
             ],
             ja: [
-              "詳細は近日公開予定です。",
-              "詳細は近日公開予定です。",
-              "詳細は近日公開予定です。"
+              "空中に弱い",
+              "水上を歩けるが、押し付けられると沈む",
             ]
           },
-          z: { en: ["Details coming soon."], ja: ["詳細は近日公開予定です。"] },
-          x: { en: ["Details coming soon."], ja: ["詳細は近日公開予定です。"] },
-          c: { en: ["Details coming soon."], ja: ["詳細は近日公開予定です。"] },
-          v: { en: ["Details coming soon."], ja: ["詳細は近日公開予定です。"] },
-          f: { en: ["Details coming soon."], ja: ["詳細は近日公開予定です。"] }
+          m1: { en: ["Single-target."], ja: ["単体攻撃"] },
+          z: { en: ["Has a small hitbox, making it difficult to land on moving targets."], ja: ["ヒットボックスが小さいため、動いている敵に当てにくい"] },
+          x: { en: ["High knockback.","Small hitbox.","Cannot be used high in the air."], ja: ["ノックバックが高い","ヒットボックスが小さい","地面からかなり離れた空中では使えない"] },
+          c: { en: ["Short range."], ja: ["射程が短い"] },
+          v: { en: ["Cannot dash, jump, or use other moves until the ice melts.","Cannot be used in midair."], ja: ["氷が溶けるまでダッシュ、ジャンプ、その他の技を使えない","空中で使えない"] },
         }
       },
 
@@ -1870,40 +1990,61 @@
         pros: {
           general: {
             en: [
-              "Details coming soon.",
-              "Low mastery requirements.",
+              "All moves except M1 are AoE.",
+              "Can walk on water.",
               "All moves can break Instinct."
             ],
             ja: [
-              "詳細は近日公開予定です。",
-              "必要マスタリーが低い",
+              "すべての技が広範囲攻撃",
+              "水上を歩ける",
               "すべての技が見聞色を破壊する"
             ]
           },
-          z: { en: ["Details coming soon."], ja: ["詳細は近日公開予定です。"] },
-          x: { en: ["Details coming soon."], ja: ["詳細は近日公開予定です。"] },
-          c: { en: ["Details coming soon."], ja: ["詳細は近日公開予定です。"] },
-          v: { en: ["Details coming soon."], ja: ["詳細は近日公開予定です。"] },
-          f: { en: ["Details coming soon."], ja: ["詳細は近日公開予定です。"] }
+          m1: { en: ["Scales with the Fruit stat and deals Fruit damage, eliminating the need to put stats into Sword."], ja: ["ステータスはフルーツを参照し、フルーツとしてダメージを与えるのでステータスを剣に振る必要がない"] },
+          z: { en: ["Decent stuns. "], ja: ["まあまあのスタン"] },
+          x: { en: ["High AoE. ","Slight stun."], ja: ["広範囲攻撃","少しのスタン"] },
+          c: { en: ["High range and AoE."], ja: ["高射程で広範囲攻撃"] },
+          v: { en: ["High AoE. ","Extremely high stun.","Can be used in midair."], ja: ["高広範囲攻撃","非常に良いスタン","空中で使用できる"] },
+          f: { en: ["Good mobility.","Decent speed. "], ja: ["良い機動力","まずまずのスピード"] }
         },
-        cons: {
+                cons: {
           general: {
+            en: ["Slightly lower damage compared to other awakened fruits.","Allows the user to walk on water, but will sink if pushed down."],
+            ja: ["他の覚醒フルーツと比べて火力が少し低い","水上を歩けるが、押し付けられると沈む"]
+          },
+          m1: { en: ["Single-target."], ja: ["単体攻撃"] },
+          z: {
+            en: ["Slow travel speed.", "Easy to dodge."],
+            ja: ["移動速度が遅い", "簡単に回避できる"]
+          },
+          x: {
+            en: ["Very high knockback.", "Cannot be used high in the air."],
+            ja: ["ノックバックがとても高い", "地面からかなり離れた空中では使えない"]
+          },
+          c: {
+            en: ["Slow travel speed, making it easy to dodge."],
+            ja: ["移動速度が遅いので回避される"]
+          },
+          v: {
             en: [
-              "Details coming soon.",
-              "Details coming soon.",
-              "Details coming soon."
+              "Cannot dash, jump, or use other moves until the ice melts.",
+              "When used in midair, the user begins falling the moment they regain the ability to move."
             ],
             ja: [
-              "詳細は近日公開予定です。",
-              "詳細は近日公開予定です。",
-              "詳細は近日公開予定です。"
+              "氷が溶けるまでダッシュ、ジャンプ、その他の技を使えない",
+              "空中で使うと動けるようになる瞬間落下が始まる"
             ]
           },
-          z: { en: ["Details coming soon."], ja: ["詳細は近日公開予定です。"] },
-          x: { en: ["Details coming soon."], ja: ["詳細は近日公開予定です。"] },
-          c: { en: ["Details coming soon."], ja: ["詳細は近日公開予定です。"] },
-          v: { en: ["Details coming soon."], ja: ["詳細は近日公開予定です。"] },
-          f: { en: ["Details coming soon."], ja: ["詳細は近日公開予定です。"] }
+          f: {
+            en: [
+              "Speed scales with the user's health, meaning that the lower their health is, the slower the skating will go.",
+              "Using it on water consumes 4 energy per ice platform, which drains a lot of energy."
+            ],
+            ja: [
+              "速度はユーザーの体力に応じて調整されるので、体力が低いほど滑る速度は遅くなる",
+              "水上で使うと氷の板一枚あたり4エネルギーを消費するためエネルギーがとても減る"
+            ]
+          }
         }
       },
         //サンド
@@ -2042,7 +2183,7 @@
             en: "Details coming soon.",
             ja: "Details coming soon."
           },
-          video: ""
+          video: "https://www.youtube.com/watch?v=6bs2_rQVCVQ"
         }
       ],
       //ここに新しいフルーツのコンボを追加することができます
@@ -2663,6 +2804,102 @@ function updateItemDetails(lang) {
     console.error("updateItemDetails error:", err);
   }
 }
+    // ✨ 特殊アニメーションの種類（ここに足すと、全フルーツで使えます）
+const specialAnimTypes = [
+  { key: 'waterWalk', title: { en: 'Water Walking', ja: '水上歩行' } },
+  { key: 'move',      title: { en: 'Movement',      ja: '移動' } },
+  { key: 'jump',      title: { en: 'Jump',          ja: 'ジャンプ' } },
+  { key: 'dash',      title: { en: 'Dash',          ja: 'ダッシュ' } }
+];
+
+// ✨ 特殊アニメーションセクションの描画
+function renderSpecialAnimations(itemName, lang) {
+  const sec = document.getElementById('special-anim-section');
+  const list = document.getElementById('special-anim-list');
+  if (!sec || !list) return;
+
+  const db = (typeof itemOverviewData !== 'undefined') ? itemOverviewData : {};
+  const data = db[itemName];
+  const sa = data && data.specialAnimations;
+  if (!sa) { sec.style.display = 'none'; return; }
+
+  // 並び順: 上のリストの順 → そのあとにリスト外の項目(titleを書いたもの)
+  const entries = [];
+  specialAnimTypes.forEach(t => {
+    if (sa[t.key]) entries.push({ title: t.title, ...sa[t.key] });
+  });
+  Object.keys(sa).forEach(key => {
+    if (specialAnimTypes.some(t => t.key === key)) return;
+    if (sa[key] && sa[key].title) entries.push(sa[key]);
+  });
+
+  // show: false を書いた項目は表示しない
+  const visible = entries.filter(e => e.show !== false);
+  if (visible.length === 0) { sec.style.display = 'none'; return; }
+  sec.style.display = 'block';
+
+  let html = '';
+  visible.forEach(e => {
+    const title = (e.title && (e.title[lang] || e.title.en)) || '';
+    const desc = e.desc ? (e.desc[lang] || e.desc.en || '') : '';
+    const src = e.video || '';
+    const isImage = /\.(png|jpe?g|gif|webp)$/i.test(src);
+
+    const mediaHTML = !src ? '' : (isImage
+      ? `<img src="${src}" alt="${title}" class="special-anim-media" onerror="this.style.display='none';">`
+      : `<video src="${src}" autoplay loop muted playsinline class="special-anim-media" onerror="this.style.display='none';"></video>`);
+
+    html += `
+      <div class="special-anim-item">
+        <h3 class="special-anim-title">${title}</h3>
+        <div class="special-anim-body">
+          ${mediaHTML}
+          ${desc ? `<p class="special-anim-desc">${desc}</p>` : ''}
+        </div>
+      </div>`;
+  });
+
+  list.innerHTML = html;
+}
+
+// 🌀 状態異常セクションの描画
+function renderStatusEffects(itemName, lang) {
+  const sec = document.getElementById('status-effect-section');
+  const list = document.getElementById('status-effect-list');
+  if (!sec || !list) return;
+
+  const db = (typeof itemOverviewData !== 'undefined') ? itemOverviewData : {};
+  const data = db[itemName];
+  const effects = data && data.statusEffects;
+
+  // show: false を書いた項目は表示しない
+  const visible = Array.isArray(effects) ? effects.filter(e => e && e.show !== false) : [];
+  if (visible.length === 0) { sec.style.display = 'none'; return; }
+  sec.style.display = 'block';
+
+  let html = '';
+  visible.forEach(e => {
+    const title = (e.title && (e.title[lang] || e.title.en)) || '';
+    const desc = e.desc ? (e.desc[lang] || e.desc.en || '') : '';
+    const src = e.video || '';
+    const isImage = /\.(png|jpe?g|gif|webp)$/i.test(src);
+
+    const mediaHTML = !src ? '' : (isImage
+      ? `<img src="${src}" alt="${title}" class="special-anim-media" onerror="this.style.display='none';">`
+      : `<video src="${src}" autoplay loop muted playsinline class="special-anim-media" onerror="this.style.display='none';"></video>`);
+
+    html += `
+      <div class="special-anim-item">
+        <h3 class="special-anim-title">${title}</h3>
+        <div class="special-anim-body">
+          ${mediaHTML}
+          ${desc ? `<p class="special-anim-desc">${desc}</p>` : ''}
+        </div>
+      </div>`;
+  });
+
+  list.innerHTML = html;
+}
 // 🔮 覚醒セクションの描画
 function renderAwakening(itemName, lang) {
   const sec = document.getElementById('awakening-section');
@@ -2720,6 +2957,8 @@ function updateDetailPageLanguage(lang) {
     const itemInfo = typeof getItemFromUrl === 'function' ? getItemFromUrl() : { name: '', type: '' };
     if (typeof renderMovesets === 'function') renderMovesets(itemInfo.name, lang);
     if (typeof renderAwakening === 'function') renderAwakening(itemInfo.name, lang);
+    if (typeof renderSpecialAnimations === 'function') renderSpecialAnimations(itemInfo.name, lang);
+    if (typeof renderStatusEffects === 'function') renderStatusEffects(itemInfo.name, lang);
     if (typeof renderProConSection === 'function') renderProConSection(itemInfo.name, lang, typeof currentProConMode !== 'undefined' ? currentProConMode : 'pros');
     if (typeof renderCombos === 'function') renderCombos(itemInfo.name, lang);
   } catch (err) {
